@@ -1,0 +1,27 @@
+# A banned crate behind an optional feature is still banned, so the graph
+# carries every feature. CI and a local `cargo deny check bans` read this
+# table and pass no feature flags, so both evaluate the same graph.
+[graph]
+targets = []
+all-features = true
+no-default-features = false
+
+[bans]
+# Duplicate-version policy belongs to the cargo-dupes gate in the workbench
+# (`.dupes-ignore.toml`); warning here would only bury a ban hit.
+multiple-versions = "allow"
+wildcards = "allow"
+
+# Deny openssl and boringssl dependencies
+deny = [
+    { crate = "openssl", reason = "Use rustls or other pure-Rust TLS implementations instead" },
+    { crate = "openssl-sys", reason = "Use rustls or other pure-Rust TLS implementations instead" },
+    { crate = "boring", reason = "Use rustls or other pure-Rust TLS implementations instead" },
+    { crate = "boring-sys", reason = "Use rustls or other pure-Rust TLS implementations instead" },
+]
+
+# TLS-backend policy: aws-lc-rs, never ring (rustls prefer-post-quantum, tokio-rustls aws_lc_rs, tonic tls-aws-lc,
+# nym-sdk tls-aws-lc-rs)
+# - one `ring` source left, hence no ban above: zcash_proofs `download-params` (minreq -> rustls 0.21 -> ring),
+#   build-dependency of zingolib only (ADR 0011 exception, 2026-07-21)
+# - `cargo tree --workspace --all-features --target all -i ring` must print that path alone

@@ -1,0 +1,65 @@
+[test-groups]
+# The testnet tests spend from one shared wallet, so they never overlap.
+testnet = { max-threads = 1 }
+# Nym clients started side by side lose their gateway connections.
+live-nym = { max-threads = 1 }
+
+[profile.default]
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 10, grace-period = "30s" }
+
+# The testnet tests lead the list: nextest applies the first matching override.
+# Each testnet test waits for several real blocks of about 75 seconds.
+[[profile.default.overrides]]
+filter = 'binary(testnet)'
+test-group = 'testnet'
+slow-timeout = { period = "60s", terminate-after = 60, grace-period = "30s" }
+
+[[profile.default.overrides]]
+filter = 'test(~live_nym)'
+test-group = 'live-nym'
+
+# Long-chain heavies run close to the default limit.
+[[profile.default.overrides]]
+filter = '''
+test(send_mined_ironwood_to_ironwood)
+'''
+slow-timeout = { period = "60s", terminate-after = 20, grace-period = "30s" }
+
+# The generated sessions run a full sync after every step; slower machines
+# need headroom past the default limit.
+[[profile.default.overrides]]
+filter = 'test(every_step_of_a_generated_session_holds_the_wallet_invariants)'
+slow-timeout = { period = "60s", terminate-after = 30, grace-period = "30s" }
+
+
+
+[profile.ci]
+failure-output = "immediate-final"
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 10, grace-period = "30s" }
+
+# The testnet tests lead the list: nextest applies the first matching override.
+# Each testnet test waits for several real blocks of about 75 seconds.
+[[profile.ci.overrides]]
+filter = 'binary(testnet)'
+test-group = 'testnet'
+slow-timeout = { period = "60s", terminate-after = 60, grace-period = "30s" }
+
+[[profile.ci.overrides]]
+filter = 'test(~live_nym)'
+test-group = 'live-nym'
+
+# Long-chain heavies run close to the default limit.
+[[profile.ci.overrides]]
+filter = '''
+test(send_mined_ironwood_to_ironwood)
+'''
+slow-timeout = { period = "60s", terminate-after = 20, grace-period = "30s" }
+
+# The generated sessions run a full sync after every step; slower machines
+# need headroom past the default limit.
+[[profile.ci.overrides]]
+filter = 'test(every_step_of_a_generated_session_holds_the_wallet_invariants)'
+slow-timeout = { period = "60s", terminate-after = 30, grace-period = "30s" }
+

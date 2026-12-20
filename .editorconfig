@@ -1,0 +1,27 @@
+# EditorConfig is awesome:http://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+[*]
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.rs]
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.json]
+indent_size = 4
+indent_style = space
+
+# The editorial goldens are byte-exact pins, captured once and never
+# regenerated; some pinned lines end in spaces and none end in a newline.
+[crates/zingolib/tests/golden/*]
+trim_trailing_whitespace = false
+insert_final_newline = false

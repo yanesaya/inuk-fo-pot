@@ -1,0 +1,21 @@
+.helix
+build/
+cobertura.xml
+target
+wallets/*
+crates/zingolib/proptest-regressions
+test-logs/
+.zingo-cli/
+.DS_Store
+.agent-plans/
+
+# Local corpus of real wallet files (live seed material — never commit)
+/data_wallets/
+
+# Local wallet and demo runtime data
+.env
+.env.local
+.zingo-cli/
+zingo-wallet.dat
+*.log
+.nym-cache/
