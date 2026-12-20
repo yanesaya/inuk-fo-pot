@@ -2,6 +2,7 @@
 
 **inuk-fo-pot** · Zcash Build Weekend · Zcash Testnet (TAZ)
 
+- **Demo** · [Watch the Testnet walkthrough on Telegram (2:57)](https://t.me/zcashkz/595/1574)
 - **Repository** · [yanesaya/inuk-fo-pot](https://github.com/yanesaya/inuk-fo-pot)
 - **Challenge** · [Integrating Zcash Names into Zingo](https://buildz.cash/challenge/zingo)
 - **Category** · Developer Tools & Infrastructure

@@ -23,8 +23,8 @@ Run the tests in the [root README](../../README.md). For wallet demonstrations u
 - [ ] Code pushed to public GitHub fork of `zingolib` with **zero secrets** (no mnemonics, private keys, API keys, personal emails, or phone numbers).
 - [ ] Clean-clone reproduction verified strictly from `README.md` commands (`cargo build`, `cargo test`).
 - [x] Root README includes team names, roles, repository link, category, upstream attribution and development timeline.
-- [ ] Add the final Telegram video post link to the root README.
-- [ ] Demo video (<= 3 minutes) uploaded to `https://t.me/zcashkz/595`.
+- [x] Link the [Telegram demo post](https://t.me/zcashkz/595/1574) in the root README.
+- [x] Publish the 2:57 demo in the Zcash KZ Submission topic.
 - [ ] Capture exact 40-character commit hash AFTER final push (never commit the hash inside that same commit):
   ```bash
   git rev-parse HEAD
