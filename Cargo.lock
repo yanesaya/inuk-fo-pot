@@ -4805,6 +4805,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "549e471b99ccaf2f89101bec68f4d244457d5a95a9c3d0672e9564124397741d"
 
 [[package]]
+name = "nonempty"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9737e026353e5cd0736f98eddae28665118eb6f6600902a7f50db585621fecb6"
+
+[[package]]
 name = "noq-udp"
 version = "1.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6636,7 +6642,7 @@ dependencies = [
  "incrementalmerkletree",
  "lazy_static",
  "memuse",
- "nonempty",
+ "nonempty 0.11.0",
  "pasta_curves",
  "rand 0.10.2",
  "rand_core 0.10.1",
@@ -9217,7 +9223,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.3",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -10895,7 +10901,7 @@ dependencies = [
  "hyper-util",
  "incrementalmerkletree",
  "memuse",
- "nonempty",
+ "nonempty 0.11.0",
  "orchard",
  "pasta_curves",
  "percent-encoding",
@@ -10933,7 +10939,7 @@ checksum = "794f61a459ad5cd3dd60ab5b2e9a1756fe0de2bedbf8c256d510886c7b507d81"
 dependencies = [
  "corez",
  "hex",
- "nonempty",
+ "nonempty 0.11.0",
 ]
 
 [[package]]
@@ -10952,7 +10958,7 @@ dependencies = [
  "document-features",
  "group 0.14.0",
  "memuse",
- "nonempty",
+ "nonempty 0.11.0",
  "orchard",
  "rand_core 0.10.1",
  "sapling-crypto",
@@ -11011,7 +11017,7 @@ dependencies = [
  "incrementalmerkletree",
  "jubjub",
  "memuse",
- "nonempty",
+ "nonempty 0.11.0",
  "orchard",
  "rand_core 0.10.1",
  "redjubjub",
@@ -11217,7 +11223,7 @@ dependencies = [
  "json",
  "jubjub",
  "log",
- "nonempty",
+ "nonempty 0.12.0",
  "orchard",
  "pepper-sync",
  "portpicker",
@@ -11267,7 +11273,7 @@ dependencies = [
  "indoc",
  "json",
  "log",
- "nonempty",
+ "nonempty 0.12.0",
  "rand 0.10.2",
  "rustyline",
  "serde",
